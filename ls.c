@@ -17,8 +17,10 @@ main(int argc, char **argv)
 		return 1;
 	}
 	
-	while((dirp = readdir(dp)) != NULL)
-		printf("%s\n", dirp->d_name);
+	while((dirp = readdir(dp)) != NULL) {
+		if(dirp->d_name[0] != '.')
+			printf("%s\n", dirp->d_name);
+	}
 		
 	closedir(dp);
 	return 0;
