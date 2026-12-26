@@ -3,7 +3,7 @@ CFLAGS ?= -Wall -Wextra
 
 PREFIX ?= /usr/local
 
-BIN = ls cat
+BIN = ls cat sh
 
 all: $(BIN)
 

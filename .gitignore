@@ -35,6 +35,7 @@
 *.hex
 ls
 cat
+sh
 
 # Debug files
 *.dSYM/
