@@ -15,3 +15,8 @@ to also install it on your system, run `make install` with the appropriate privi
 
 ## license
 this project uses the X11 license.
+
+## utilities currently implemented:
+* ls
+* cat
+* sh
