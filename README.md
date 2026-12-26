@@ -20,3 +20,6 @@ this project uses the X11 license.
 * ls
 * cat
 * sh
+
+## repositories
+this project is hosted in [github](https://github.com/yanzoro/yutils) and [codeberg](https://codeberg.org/yanzoro/yutils)
