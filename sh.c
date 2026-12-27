@@ -2,8 +2,11 @@
 #include <unistd.h>
 #include <sys/wait.h>
 #include <string.h>
+#include <signal.h>
 
 #define MAXLINE 256
+
+static void sig_int(int);
 
 int
 main(void)
@@ -11,6 +14,15 @@ main(void)
 	char buf[MAXLINE];
 	pid_t pid;
 	int status;
+	
+	struct sigaction sa;
+	sa.sa_handler = sig_int;
+	sigfillset(&sa.sa_mask);
+	sa.sa_flags = SA_RESTART;
+	if(sigaction(SIGINT, &sa, NULL) < 0) {
+		perror("sh");
+		return 1;
+	}
 	
 	printf("%% ");
 	fflush(stdout);
@@ -35,4 +47,12 @@ main(void)
 		fflush(stdout);
 	}
 	return 0;
+}
+
+void
+sig_int(int signo)
+{
+	(void)signo;
+	printf("\n%% ");
+	fflush(stdout);
 }
