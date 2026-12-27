@@ -30,6 +30,9 @@ main(void)
 		if(buf[strlen(buf) - 1] == '\n')
 			buf[strlen(buf) - 1] = '\0';
 		
+		if(strcmp(buf, "exit") == 0)
+			return 0;
+		
 		if((pid = fork()) < 0) {
 			fprintf(stderr, "fork error\n");
 			return 1;
