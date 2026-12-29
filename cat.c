@@ -1,24 +1,23 @@
 #include <stdio.h>
-#include <unistd.h>
 
-#define BUFFSIZE 4096
 int
-main(void)
+main(int argc, char **argv)
 {
-	int n;
-	char buf[BUFFSIZE];
-	
-	while((n = read(STDIN_FILENO, buf, BUFFSIZE)) > 0) {
-		if(write(STDOUT_FILENO, buf, n) != n) {
-			perror("write");
-			return 1;
-		}	
-	}
-	
-	if(n < 0) {
-		perror("read");
+	if(argc != 1) {
+		fprintf(stderr, "usage: %s\n", argv[0]);
 		return 1;
 	}
+	int c;
+	while((c = getc(stdin)) != EOF) {
+		if(putc(c, stdout) == EOF) {
+			fprintf(stderr, "%s: can't print to stdout\n", argv[0]);
+			return 1;
+		}
+	}
 	
+	if(ferror(stdin)) {
+		fprintf(stderr, "%s: can't read from stdin\n", argv[0]);
+		return 1;
+	}
 	return 0;
 }
